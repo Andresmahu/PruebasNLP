@@ -1,0 +1,33 @@
+execution:
+  mode: "prod"      # Cambiamos a 'prod' para cargar todo (o déjalo en 'test' si aún pruebas)
+  test_limit: 50
+
+paths:
+  raw_data: "./data/raw"
+  # chroma_db: "./chroma_db_storage"  <-- ESTO YA NO SE USA EN MODO NUBE
+
+files:
+  texts: "MMQA_texts.jsonl.gz"
+  tables: "MMQA_tables.jsonl.gz"
+  images: "MMQA_images.jsonl.gz"
+
+# --- NUEVA SECCIÓN CHROMA ---
+chroma:
+  mode: "http"               # "http" para AWS, "local" para tu carpeta
+  host: "98.94.177.41"     # <--- PON AQUÍ LA IP PÚBLICA DE TU EC2 DE CHROMA
+  port: 8000
+  collection_name: "multimodal_rag"
+
+# --- ACTUALIZACIÓN NEO4J ---
+neo4j:
+  uri: "bolt://localhost:7687" # <--- PON AQUÍ LA IP PÚBLICA DE TU EC2 DE NEO4J
+  user: "neo4j"
+  # El password sigue en el archivo .env
+
+embeddings:
+  model_name: "all-MiniLM-L6-v2"
+  batch_size: 32
+  device: "cuda"
+
+processing:
+  chunk_size: 5000
